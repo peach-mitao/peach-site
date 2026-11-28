@@ -40,6 +40,7 @@ export async function createPreviewServer(options: PreviewOptions = {}) {
     let pathname='/';try{pathname=new URL(req.headers.referer||'http://localhost/').pathname}catch{}
     if(['/unavailable','/unavailable/','/unavailable.html'].includes(pathname))return path.join(root,'unavailable.html');
     if(['/copyright/','/copyright/index.html'].includes(pathname))return path.join(root,'copyright/index.html');
+    if(['/help/','/help/index.html'].includes(pathname))return path.join(root,'help/index.html');
     if(['/en/copyright/','/en/copyright/index.html'].includes(pathname))return path.join(root,'en/copyright/index.html');
     return ['/','/index.html','/en/','/en/index.html'].includes(pathname)?index:path.join(root,'404.html');
   };
@@ -112,6 +113,11 @@ export async function createPreviewServer(options: PreviewOptions = {}) {
         if(localeContext){const address=server.address();reply(injectPreview(injectDownloads(await localeEdit.page(localeContext,address&&typeof address!=='string'?address.port:0))),types['.html']);return}
         const creditsContext=await creditsEdit.context(root,name);
         if(creditsContext){const address=server.address();reply(await edit.page(creditsContext.file,address&&typeof address!=='string'?address.port:0,creditsContext.view),types['.html']);return}
+        if (['/help/', '/help/index.html'].includes(name)) {
+          const address = server.address();
+          reply(await edit.page(path.join(root, 'help/index.html'), typeof address === 'object' && address ? address.port : 0), types['.html']);
+          return;
+        }
       }
       if (name === '/' || name === '/index.html') {
         if (url.searchParams.has('edit')) {

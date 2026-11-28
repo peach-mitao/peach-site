@@ -150,7 +150,13 @@ Windows 的系统安全提示链接到 [Microsoft 应用与浏览器控制说明
 
 560px 以下的顶栏保留语言、GitHub 和当前平台三个等宽图标，操作名称通过无障碍标签提供，语言弹层对齐整组按钮右侧，展开和收起使用 200ms 的缩放与透明度过渡。下载平台和导览 Dock 在窄屏保留控件尺寸并在容器内横向滚动，选中项进入可见范围；不压缩文字或借页面裁剪隐藏溢出。下载平台底板使用裁剪过渡，内容切换使用 200ms 的透明度与轻微位移；键盘和减少动态效果时立即响应。720px 以下的功能卡使用与演示画面一致的 8:5 比例；更多卡缩小图标和留白。左右切换按钮位于卡片下方，保留 44px 点击区域。
 
-Docker 与 Windows、macOS 共用平台选择入口；Linux 桌面默认显示 Docker，手机保持通用入口。Docker 面板链接到主仓库部署指南与 Docker Hub，说明 `linux/amd64`、数据卷与媒体挂载，不将 ARM NAS 标为已验收。通过 `?platform=docker#download` 可直接预览 Docker 面板。
+Docker 与 Windows、macOS 共用平台选择入口。Linux 桌面默认显示 Docker，手机保持通用入口。Docker 面板链接到主仓库部署指南与 Docker Hub。镜像提供 `linux/amd64` 和 `linux/arm64`，各 NAS 机型的实际兼容性以设备与部署环境为准。通过 `?platform=docker#download` 可直接预览 Docker 面板。
+
+## 使用帮助与搜索
+
+官网「常见问题」链接到[使用帮助](https://peach.video/help/)。帮助按安装、局域网访问、数据与媒体、网盘、排障组织，详细操作继续引用主仓库的专题文档。平台、默认端口、路径或权限变化时，同时复核帮助摘要及其链接。中文源为 `site/help/index.html`，英文由 `i18n/en.json` 生成，两版均列入 sitemap。本地文字编辑通过对应路由的 `?edit` 接入。
+
+官网的 Cloudflare Search for Agents 以这两份公开帮助为搜索范围。查询通过 `/.well-known/search` 返回原文片段。更改索引范围后，在 AI Search 的 Items 核对两种语言均已索引，再试查 Docker 数据卷和局域网访问。用量与超额价格见 [AI Search 定价](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。
 
 ## 发布与 Cloudflare 配置
 

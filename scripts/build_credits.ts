@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 interface CreditItem{
- title?:string;name?:string;year?:number;source?:string;url?:string;
+ title?:string;title_en?:string;name?:string;year?:number;source?:string;url?:string;
  attribution?:string;author?:string;license?:string;license_url?:string;license_source?:string;changes?:string;original_name?:string;
 }
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -11,15 +11,18 @@ function link(url:string,label:string){
  const target=new URL(url);if(!['https:','http:'].includes(target.protocol))throw Error('素材来源必须使用 HTTP 或 HTTPS');
  return '<a href="'+escape(target.href)+'">'+label+'</a>';
 }
-export function renderCredits(sources:Record<string,unknown>,template:string){
+export function renderCredits(sources:Record<string,unknown>,template:string,language:'zh-CN'|'en'='zh-CN'){
  const groups=Object.entries(sources).filter(([,items])=>Array.isArray(items));
  const labels:Record<string,string>={films:'电影图片',people:'人物照片',organizations:'机构与标志',assets:'其他展示素材'};
  const content=groups.map(([key,items])=>{
   const entries=(items as CreditItem[]).map(item=>{
    const title=item.title||item.name||'',source=item.source||item.url;
    if(!title||!source)throw Error('素材来源缺少名称或原始页面');
+   const original=item.original_name;
+   const heading=language==='en' ? item.title_en||original||title : original&&original!==title ? title+' / '+original : title;
+   if(language==='en'&&/\p{Script=Han}/u.test(heading))throw Error('素材来源缺少英文名称：'+title);
    const attribution=item.attribution||item.author;
-   return '<section class="credit-item"><h3 translate="no">'+escape(title)+(item.original_name&&item.original_name!==title?' / '+escape(item.original_name):'')+(item.year?' · '+escape(item.year):'')+'</h3>'
+   return '<section class="credit-item"><h3 translate="no">'+escape(heading)+(item.year?' · '+escape(item.year):'')+'</h3>'
     +(attribution?'<p translate="no">'+escape(attribution)+'</p>':'')
     +'<p class="credit-links">'+link(source,'原始页面')
     +(item.license_url?link(item.license_url,'<span translate="no">'+escape(item.license||'License')+'</span>'):item.license?'<span translate="no">'+escape(item.license)+'</span>':'')
@@ -31,6 +34,13 @@ export function renderCredits(sources:Record<string,unknown>,template:string){
  if(template.split('<!--credits-->').length!==2)throw Error('素材来源模板需要唯一的内容占位');
  return template.replace('<!--credits-->',()=>`<!--credits:start-->${content}<!--credits:end-->`);
 }
+export async function englishCreditNames(projectRoot:string,html:string){
+ const sources=JSON.parse(await readFile(path.join(projectRoot,'docs/film-sources.json'),'utf8'));
+ const marker=/<!--credits:start-->[\s\S]*?<!--credits:end-->/;
+ if(!marker.test(html))throw Error('素材来源页缺少生成区块');
+ return html.replace(marker,()=>renderCredits(sources,'<!--credits-->','en'));
+}
+
 export async function buildCredits({check=false,projectRoot=root}={}){
  const sources=JSON.parse(await readFile(path.join(projectRoot,'docs/film-sources.json'),'utf8'));
  const template=(await readFile(path.join(projectRoot,'templates/credits.html'),'utf8')).replaceAll('\r\n','\n');

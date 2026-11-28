@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- 由 scripts/build_i18n.ts 从 site/help/index.html 生成，译文在 i18n/en.json；不要直接编辑本文件。 -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peach Help</title>
+<meta name="description" content="Install Peach, set up Docker or a NAS, connect cloud drives, access Peach from other devices, back up data, and troubleshoot problems.">
+<link rel="canonical" href="/en/help/">
+<meta name="agent:endpoint" content="https://peach.video/.well-known/search?q={query}">
+<meta name="agent:method" content="GET">
+<link rel="alternate" hreflang="zh-CN" href="https://peach.video/help/">
+<link rel="alternate" hreflang="en" href="https://peach.video/en/help/">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/assets/support-ui/inter/index.css">
+<link rel="stylesheet" href="/assets/support-ui/peach-pages.css">
+<link rel="stylesheet" href="/assets/support.css">
+<link rel="stylesheet" href="/assets/help.css">
+<script src="/assets/help-toc.js" defer></script>
+<script>window.PEACH_I18N={"部署":"Deploy","Windows、macOS 与 Docker":"Windows, macOS and Docker","下载":"Download","下载 Windows 版":"Download","下载 macOS 版":"Download","部署 Docker 版":"Deploy","下载 Peach":"Download","选择 Apple Silicon 或 Intel 版本":"Choose Apple silicon or Intel","本地测试包":"Local test build","测试版":"Beta","下载安装版":"Installer","下载免安装版":"Portable","下载 Apple Silicon 版":"Apple silicon","下载 Intel 版":"Intel","本地预览使用本机测试包，尚未公开发布。":"This local preview uses a test build from this machine; it is not public yet. ","测试包尚未经过 Apple 公证，首次打开前需要在终端运行一条命令。":"Test builds are not notarized by Apple yet. Run a command in Terminal before opening Peach for the first time.","Mac 测试包尚未公开发布，发布后会在此提供下载。":"Mac test builds are not yet publicly available. Downloads will appear here once released.","暂停":"Pause","播放":"Play","取消静音":"Unmute","静音":"Mute","退出全屏":"Exit full screen","全屏":"Full screen","退出画中画":"Exit picture in picture","画中画":"Picture in picture","拖我试试":"Drag me","版权投诉 / DMCA":"Copyright notice / DMCA","姓名或机构与联系人：":"Name, or organization and contact person: ","联系邮箱：":"Contact email: ","联系地址与电话：":"Mailing address and phone: ","受保护作品及权利说明：":"Protected work and rights:","被投诉内容网址：":"Reported URLs:","我善意相信，被投诉的使用方式未获得版权人、其代理人或法律的授权。":"I have a good faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.","我声明通知中的信息准确，并在承担伪证责任的前提下确认，我是相关专有权利的权利人，或已获授权代表其行事。":"I state that the information in this notice is accurate and, under penalty of perjury, that I am the owner of, or authorized to act on behalf of the owner of, an exclusive right that is allegedly infringed.","电子签名：":"Electronic signature: ","日期：":"Date: ","Peach 版权投诉 / DMCA":"Peach copyright notice / DMCA","正文已复制。请在邮箱中检查并发送。":"Text copied. Review it in your email app before sending.","请手动复制已选中的正文。":"Copy the selected text manually.","已复制":"Copied","复制失败":"Copy failed","复制":"Copy"}</script>
+</head>
+<body class="peach-react help-page">
+<header class="help-top">
+  <a href="/en/"><img src="/assets/support-ui/logo.png" alt="" width="24" height="24"><span>Peach website</span></a>
+  <a href="/help/" lang="zh-CN">中文</a>
+</header>
+<main class="help-layout" aria-labelledby="help-title">
+<header class="help-intro">
+  <h1 id="help-title" class="text-title-1-medium text-text-primary">Peach Help</h1>
+  <p>Find instructions for installation, network access, storage, and troubleshooting.</p>
+</header>
+<nav class="help-toc" aria-labelledby="help-toc-title">
+  <p id="help-toc-title" class="text-caption-1-medium">On this page</p>
+  <ul>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#access">LAN access</a></li>
+    <li><a href="#storage">Data and media</a></li>
+    <li><a href="#cloud">Cloud drives</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+  </ul>
+</nav>
+<article class="help-content" data-help-content>
+<section id="install">
+<h2>How do I install Peach on Windows, macOS, or Docker?</h2>
+<p>On Windows x64, choose the installer or portable package. On macOS, download the DMG for Apple silicon or Intel. Beta packages can trigger system security warnings. Verify the release source and SHA-256 checksum, then follow the guide for your platform.</p>
+<p>Use Docker Compose on a VPS or NAS. The Peach image supports linux/amd64 and linux/arm64. Open Peach in your browser, choose a media folder, and scan it to browse and play items from your library.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/releases">Downloads and checksums</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md">Windows guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#macos-独立测试包">macOS guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md">Docker deployment guide</a></li>
+</ul>
+</section>
+<section id="access">
+<h2>How do I open Peach on my phone or another computer?</h2>
+<p>Enable LAN access in Peach and set an access password. Connect your phone or computer to the same network and open the LAN address shown in Settings.</p>
+<p>Docker Compose binds to 127.0.0.1 on the host by default. To reach your NAS from the LAN, set PEACH_BIND to the NAS LAN IP in the .env file beside your Compose file. Open that address on port 8900.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md#从其他设备打开">LAN access on desktop</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#nas-快速开始">NAS quick start</a></li>
+</ul>
+</section>
+<section id="storage">
+<h2>Where is my data stored, and what should I keep when upgrading?</h2>
+<p>Windows uses <code>%LOCALAPPDATA%\Peach\peach-data</code>, and macOS uses <code>~/Library/Application Support/Peach/peach-data</code>. These are the defaults. If you moved your data directory, check the location shown under Storage in Configuration.</p>
+<p>Docker stores settings, the SQLite database, credentials, and the image cache in <code>/data</code>. Use a persistent volume for this directory and keep it when you recreate the container. Mount media separately at <code>/media</code>. The media mount is read-only by default. Scanning and playback work with read-only access. Renaming, moving, and deleting require write access.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#存储空间与迁移数据目录">Move the data directory</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#账本备份与恢复">Back up and restore the database</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#数据与媒体">Docker volumes and media mounts</a></li>
+</ul>
+</section>
+<section id="cloud">
+<h2>How do I add media from a cloud drive or NAS?</h2>
+<p>Add any local path, SMB share, or cloud drive mounted as a local folder that Peach can read. Run CloudDrive2 separately. In Docker, enter paths as seen inside the container. For CloudDrive2 mount propagation, check the Linux host requirements in the deployment guide.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/CLOUDDRIVE.md">Cloud drives and CloudDrive2</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/SMB.md">SMB media sources</a></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>How do I troubleshoot installation, access, or playback?</h2>
+<p>Record your Peach version, deployment method, steps, and full error. If access fails, check whether the devices are on the same network and verify the address and bind settings. You can attach redacted screenshots. Remove credentials, cookies, databases, and signed private URLs from public reports.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DIAGNOSTICS.md">Diagnostics and data sharing</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/issues/new/choose">Report an issue</a></li>
+</ul>
+</section>
+</article>
+</main>
+</body>
+</html>

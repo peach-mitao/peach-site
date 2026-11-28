@@ -3,11 +3,13 @@
 import {EVENT_PATH, handleEvent, type EdgeRequest,type Env} from './events.ts';
 import {behaviorRequest,type BehaviorEnv} from './behavior.ts';
 import {regionResponse} from './region.ts';
+import {HELP_SEARCH_PATH, handleHelpSearch, type HelpSearchEnv} from './help-search.ts';
 
 export default {
-  async fetch(request: EdgeRequest, env: Env&BehaviorEnv) {
+  async fetch(request: EdgeRequest, env: Env&BehaviorEnv&HelpSearchEnv) {
     const restricted = await regionResponse(request, env.ASSETS);
     if (restricted) return restricted;
+    if (new URL(request.url).pathname === HELP_SEARCH_PATH) return handleHelpSearch(request, env);
     return await behaviorRequest(request,env) ?? (new URL(request.url).pathname === EVENT_PATH ? handleEvent(request, env) : env.ASSETS.fetch(request));
   },
 };

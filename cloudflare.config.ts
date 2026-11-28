@@ -16,10 +16,11 @@ export default defineConfig(({ mode }) => ({
 		assets: {
 			notFoundHandling: "404-page",
 			// 地区规则由边缘执行，只有动态接口与专用页面进入 Worker。
-			runWorkerFirst: ["/api/*", "/analytics*", "/privacy/analytics*", "/unavailable*", "/credits/ip-data"],
+			runWorkerFirst: ["/api/*", "/analytics*", "/privacy/analytics*", "/unavailable*", "/credits/ip-data", "/.well-known/search"],
 		},
 		env: {
 			ASSETS: bindings.assets(),
+			HELP_SEARCH_URL: bindings.text("https://bab9da52-ce57-4590-bd21-28f1dbbf7bea.search.ai.cloudflare.com/search"),
 			SITE_EVENTS: bindings.analyticsEngineDataset({ name: "peach_site_events" }),
 			EVENT_LIMIT: bindings.rateLimit({namespace:"10424",simple:{limit:120,period:60}}),
 			BEHAVIOR: bindings.d1({id:"11f04f71-9abb-4073-8fec-116078742e97",name:"peach-behavior-metadata"}),

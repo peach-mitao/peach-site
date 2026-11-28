@@ -86,6 +86,8 @@ CI 使用合成 Release 响应验证下载、平台选择与异常恢复，不�
 
 来源页的布局和说明维护在 `templates/credits.html`，`/credits/?edit` 保存说明并重新生成页面，撤销也恢复模板；素材署名和许可须维护来源清单。中英文来源页与版权页均使用支持页的标题层级、分组间距和外链图标。
 
+英文来源页从清单读取影片的 `title_en` 和人物的 `original_name`。影片已有英文标题时沿用 `title`。新增中文片名时，从对应影片的 Wikidata 条目或原始素材页面核对并登记英文片名。两种语言均显示来源登记的署名、许可和链接。
+
 三条资料滚动条沿用 48px 图像、66px 卡片与原方向和周期：电影行、创作行、演员行分别为 108、95、107 秒，创作行反向。每行复制一份以首尾相接，副本标记 `aria-hidden`；单份内容不短于 1920px。悬停暂停，减少动态效果时保留可横向浏览的静态条目。电影行与创作行使用不同作品，演员行使用对应人物的真实头像。
 
 五张功能动效卡沿用简化界面，使用预置电影资料展示订阅、关注、口味、主题与影片墙交互。页面明确区分流程示意与实际来源支持，不能将电影示例等同于已实现通用电影自动刮削。演示站中的播放动作仅提示「仅提供演示」。
@@ -150,7 +152,13 @@ Windows 的系统安全提示链接到 [Microsoft 应用与浏览器控制说明
 
 560px 以下的顶栏保留语言、GitHub 和当前平台三个等宽图标，操作名称通过无障碍标签提供，语言弹层对齐整组按钮右侧，展开和收起使用 200ms 的缩放与透明度过渡。下载平台和导览 Dock 在窄屏保留控件尺寸并在容器内横向滚动，选中项进入可见范围；不压缩文字或借页面裁剪隐藏溢出。下载平台底板使用裁剪过渡，内容切换使用 200ms 的透明度与轻微位移；键盘和减少动态效果时立即响应。720px 以下的功能卡使用与演示画面一致的 8:5 比例；更多卡缩小图标和留白。左右切换按钮位于卡片下方，保留 44px 点击区域。
 
-Docker 与 Windows、macOS 共用平台选择入口；Linux 桌面默认显示 Docker，手机保持通用入口。Docker 面板链接到主仓库部署指南与 Docker Hub，说明 `linux/amd64`、数据卷与媒体挂载，不将 ARM NAS 标为已验收。通过 `?platform=docker#download` 可直接预览 Docker 面板。
+Docker 与 Windows、macOS 共用平台选择入口。Linux 桌面默认显示 Docker，手机保持通用入口。Docker 面板链接到主仓库部署指南与 Docker Hub。镜像提供 `linux/amd64` 和 `linux/arm64`，各 NAS 机型的实际兼容性以设备与部署环境为准。通过 `?platform=docker#download` 可直接预览 Docker 面板。
+
+## 使用帮助与搜索
+
+官网「常见问题」链接到[使用帮助](https://peach.video/help/)。帮助按安装、局域网访问、数据与媒体、网盘、排障组织，详细操作继续引用主仓库的专题文档。平台、默认端口、路径或权限变化时，同时复核帮助摘要及其链接。中文源为 `site/help/index.html`，英文由 `i18n/en.json` 生成，两版均列入 sitemap。本地文字编辑通过对应路由的 `?edit` 接入。
+
+官网 Worker 的 `/.well-known/search` 查询 Cloudflare AI Search，并以 Markdown 返回原文片段和链接。索引范围仅含两种语言的公开帮助。首页和帮助页声明查询入口。区域规则先于搜索执行，AI Search 限制公开查询频率。使用 Worker 管理此路径时，在 Cloudflare 关闭同名的 Search for Agents 开关，以免原生路由覆盖 Worker。更改索引范围后，在 AI Search 的 Items 核对两种语言均已索引，再试查 Docker 数据卷和局域网访问。用量与超额价格见 [AI Search 定价](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。
 
 ## 发布与 Cloudflare 配置
 

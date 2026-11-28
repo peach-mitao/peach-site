@@ -2,6 +2,8 @@
 <!-- 由 scripts/build_i18n.ts 从 site/index.html 生成，译文在 i18n/en.json；不要直接编辑本文件。 -->
 <html lang="en">
 <head>
+  <meta name="agent:endpoint" content="https://peach.video/.well-known/search?q={query}">
+  <meta name="agent:method" content="GET">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/assets/locale.js"></script>
@@ -1112,7 +1114,7 @@ code{font-family:var(--mono);font-size:.9em;background:rgba(255,255,255,.06);pad
   <section class="section" id="faq">
     <div class="wrap split">
       <div class="reveal">
-        <p class="say lg"><b>FAQ</b><span class="sub"><span>Can't find an answer?</span> <a class="contact ext" href="https://github.com/peach-mitao/peach/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue on GitHub</a></span></p>
+        <p class="say lg"><b>FAQ</b><span class="sub"><a class="contact" href="/en/help/">Read the help guide</a> · <a class="contact ext" href="https://github.com/peach-mitao/peach/issues/new/choose" target="_blank" rel="noopener noreferrer">Report an issue on GitHub</a></span></p>
       </div>
       <div class="faq reveal">
         <details name="peach-faq"><summary>Will Peach change my files?</summary><p>Scanning and filling in metadata leave your original files unchanged. Manual organization renames or moves files; emptying the trash deletes files, and cleanup during resource sync removes empty folders. These file changes require confirmation.</p></details>

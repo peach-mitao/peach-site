@@ -33,6 +33,7 @@ async function files(dir:URL,prefix=''):Promise<string[]>{
 }
 function excluded(path:string){
  return /^(?:_proto|assets\/(?:dark|shots|entities|marks|mock|stickers))\//.test(path)
+ ||/\.edit-history\.json(?:\.tmp)?$/.test(path)
  ||path.startsWith('assets/screenshots/')&&!publishedAssets.has(path)
  ||['index-v1.html','hello-preview.html','.assetsignore','_redirects','_headers','404.html','unavailable.html','assets/sleeve.jpg','assets/intro-poster.jpg','assets/peach-intro-1080p.mp4'].includes(path)
  ||/^assets\/vendor\/sticker-forge\/.*\.d\.ts$/.test(path);

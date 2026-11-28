@@ -50,6 +50,7 @@
 /site/assets/*
 !/site/assets/media-01.css
 !/site/assets/support.css
+!/site/assets/help.css
 !/site/assets/raycast-features.css
 !/site/assets/peach-features.css
 !/site/assets/support-ui/

@@ -13,41 +13,77 @@
 <link rel="stylesheet" href="/assets/support-ui/inter/index.css">
 <link rel="stylesheet" href="/assets/support-ui/peach-pages.css">
 <link rel="stylesheet" href="/assets/support.css">
+<link rel="stylesheet" href="/assets/help.css">
+<script src="/assets/help-toc.js" defer></script>
 </head>
-<body class="peach-react"><main class="flex justify-center px-6 py-12 max-sm:px-4 max-sm:py-6">
-<article class="support-document flex w-full flex-col gap-6 rounded-3xl border border-separator-border bg-background-secondary-default p-8 max-sm:p-5" aria-labelledby="help-title">
-<p class="support-top"><a href="/">← Peach 官网</a><a href="/en/help/" lang="en">English · Help</a></p>
-<header class="flex flex-col gap-1"><img src="/assets/support-ui/logo.png" alt="" width="40" height="40" class="size-10"><h1 id="help-title">Peach 使用帮助</h1><p>按任务查看安装、访问、存储和排障说明。</p></header>
-<p><a href="#install">安装</a> · <a href="#access">局域网访问</a> · <a href="#storage">数据与媒体</a> · <a href="#cloud">网盘</a> · <a href="#troubleshooting">故障排查</a></p>
-<div data-help-content>
-<section class="support-section" id="install">
+<body class="peach-react help-page">
+<header class="help-top">
+  <a href="/"><img src="/assets/support-ui/logo.png" alt="" width="24" height="24"><span>Peach 官网</span></a>
+  <a href="/en/help/" lang="en">English</a>
+</header>
+<main class="help-layout" aria-labelledby="help-title">
+<header class="help-intro">
+  <h1 id="help-title" class="text-title-1-medium text-text-primary">Peach 使用帮助</h1>
+  <p>按任务查看安装、访问、存储和排障说明。</p>
+</header>
+<nav class="help-toc" aria-labelledby="help-toc-title">
+  <p id="help-toc-title" class="text-caption-1-medium">本页内容</p>
+  <ul>
+    <li><a href="#install">安装</a></li>
+    <li><a href="#access">局域网访问</a></li>
+    <li><a href="#storage">数据与媒体</a></li>
+    <li><a href="#cloud">网盘</a></li>
+    <li><a href="#troubleshooting">故障排查</a></li>
+  </ul>
+</nav>
+<article class="help-content" data-help-content>
+<section id="install">
 <h2>Windows、macOS 与 Docker 怎么安装？</h2>
 <p>Windows x64 可下载安装版或免安装版。macOS 按 Apple Silicon 或 Intel 下载对应 DMG。测试包可能触发系统安全提示，先核对 Release 来源和 SHA-256，再按平台指南操作。</p>
 <p>VPS 或 NAS 使用 Docker Compose。Peach 镜像支持 linux/amd64 和 linux/arm64。首次打开网页后选择媒体目录并扫描，就可以在馆藏里浏览和播放。</p>
-<p><a href="https://github.com/peach-mitao/peach/releases">下载与校验清单</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md">Windows 指南</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#macos-独立测试包">macOS 指南</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md">Docker 部署指南</a></p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/releases">下载与校验清单</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md">Windows 指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#macos-独立测试包">macOS 指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md">Docker 部署指南</a></li>
+</ul>
 </section>
-<section class="support-section" id="access">
+<section id="access">
 <h2>手机或另一台电脑怎么打开 Peach？</h2>
 <p>在 Peach 开启局域网访问并设置访问密码。手机或电脑连接同一网络后，打开设置页显示的局域网地址。</p>
 <p>Docker Compose 默认只绑定宿主机的 127.0.0.1。要从局域网访问 NAS，在 Compose 同目录的 .env 文件中将 PEACH_BIND 设为 NAS 的局域网 IP，再打开该 IP 的 8900 端口。</p>
-<p><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md#从其他设备打开">桌面版局域网访问</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#nas-快速开始">NAS 快速开始</a></p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md#从其他设备打开">桌面版局域网访问</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#nas-快速开始">NAS 快速开始</a></li>
+</ul>
 </section>
-<section class="support-section" id="storage">
+<section id="storage">
 <h2>数据存在哪？升级时要保留什么？</h2>
 <p>Windows 默认使用 <code>%LOCALAPPDATA%\Peach\peach-data</code>，macOS 默认使用 <code>~/Library/Application Support/Peach/peach-data</code>。迁移过数据目录时，以配置页「存储空间」里显示的位置为准。</p>
 <p>Docker 把配置、SQLite 数据库、凭据和图片缓存保存在 <code>/data</code>。请使用持久卷并在重建容器时保留。媒体单独挂载到 <code>/media</code>，默认只读。扫描和播放可以使用只读媒体，改名、移动与删除需要写权限。</p>
-<p><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#存储空间与迁移数据目录">迁移数据目录</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#账本备份与恢复">账本备份与恢复</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#数据与媒体">Docker 卷和媒体挂载</a></p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#存储空间与迁移数据目录">迁移数据目录</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#账本备份与恢复">账本备份与恢复</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#数据与媒体">Docker 卷和媒体挂载</a></li>
+</ul>
 </section>
-<section class="support-section" id="cloud">
+<section id="cloud">
 <h2>怎么添加网盘或 NAS 的媒体？</h2>
 <p>可以添加 Peach 能读取的本地路径、SMB 共享或已挂载为本地目录的网盘。CloudDrive2 需要单独运行。Docker 中填写容器内路径，使用 CloudDrive2 挂载传播时按部署指南检查 Linux 宿主机配置。</p>
-<p><a href="https://github.com/peach-mitao/peach/blob/master/docs/CLOUDDRIVE.md">网盘与 CloudDrive2</a> · <a href="https://github.com/peach-mitao/peach/blob/master/docs/SMB.md">SMB 媒体来源</a></p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/CLOUDDRIVE.md">网盘与 CloudDrive2</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/SMB.md">SMB 媒体来源</a></li>
+</ul>
 </section>
-<section class="support-section" id="troubleshooting">
+<section id="troubleshooting">
 <h2>安装、访问或播放失败怎么排查？</h2>
 <p>先记下 Peach 版本、部署方式、操作步骤和完整报错。访问失败时，核对设备是否在同一网络、访问地址和监听设置。反馈可附脱敏截图，公开反馈请去掉凭据、Cookie、数据库和带签名的私有链接。</p>
-<p><a href="https://github.com/peach-mitao/peach/blob/master/docs/DIAGNOSTICS.md">诊断与数据分享</a> · <a href="https://github.com/peach-mitao/peach/issues/new/choose">提交问题</a></p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DIAGNOSTICS.md">诊断与数据分享</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/issues/new/choose">提交问题</a></li>
+</ul>
 </section>
-</div>
-</article></main></body>
+</article>
+</main>
+</body>
 </html>

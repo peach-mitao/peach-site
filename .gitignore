@@ -43,6 +43,7 @@
 !/site/favicon.ico
 !/site/copyright/
 !/site/help/
+/site/help/*.edit-history.json*
 !/site/credits/
 !/site/en/
 !/site/assets/

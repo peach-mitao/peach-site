@@ -156,7 +156,7 @@ Docker 与 Windows、macOS 共用平台选择入口。Linux 桌面默认显示 D
 
 官网「常见问题」链接到[使用帮助](https://peach.video/help/)。帮助按安装、局域网访问、数据与媒体、网盘、排障组织，详细操作继续引用主仓库的专题文档。平台、默认端口、路径或权限变化时，同时复核帮助摘要及其链接。中文源为 `site/help/index.html`，英文由 `i18n/en.json` 生成，两版均列入 sitemap。本地文字编辑通过对应路由的 `?edit` 接入。
 
-官网的 Cloudflare Search for Agents 以这两份公开帮助为搜索范围。查询通过 `/.well-known/search` 返回原文片段。更改索引范围后，在 AI Search 的 Items 核对两种语言均已索引，再试查 Docker 数据卷和局域网访问。用量与超额价格见 [AI Search 定价](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。
+官网 Worker 的 `/.well-known/search` 查询 Cloudflare AI Search，并以 Markdown 返回原文片段和链接。索引范围仅含两种语言的公开帮助。首页和帮助页声明查询入口。区域规则先于搜索执行，AI Search 限制公开查询频率。使用 Worker 管理此路径时，在 Cloudflare 关闭同名的 Search for Agents 开关，以免原生路由覆盖 Worker。更改索引范围后，在 AI Search 的 Items 核对两种语言均已索引，再试查 Docker 数据卷和局域网访问。用量与超额价格见 [AI Search 定价](https://developers.cloudflare.com/ai-search/platform/limits-pricing/)。
 
 ## 发布与 Cloudflare 配置
 

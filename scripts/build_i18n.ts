@@ -7,6 +7,7 @@ interface TranslationReport {missing:Set<string>;used:Set<string>;bindings?:Tran
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { englishCreditNames } from './build_credits.ts';
 const defaultRoot = fileURLToPath(new URL('../', import.meta.url));
 const CJK = /[　-〿぀-ヿ㐀-鿿＀-￯]/;
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
@@ -128,13 +129,18 @@ async function scriptSources(root:string) {
     await walk('site');
     return files;
 }
+export async function loadLocaleSource(projectRoot: string, source: string, code: string) {
+    const html = (await readFile(path.join(projectRoot, 'site', source), 'utf8')).replaceAll('\r\n', '\n');
+    return code === 'en' && source === 'credits/index.html' ? englishCreditNames(projectRoot, html) : html;
+}
+
 export async function buildLocale(code: string, { write = false, projectRoot = defaultRoot } = {}) {
     const root=projectRoot;
     const locale: Locale & {pages:Record<string,string>;runtime:Record<string,string>} = JSON.parse(await readFile(path.join(root, 'i18n', `${code}.json`), 'utf8'));
     const report: TranslationReport & {runtimeMissing:Set<string>;runtimeUsed:Set<string>;stale:string[];changed:string[]} = { missing: new Set(), used: new Set(), runtimeMissing: new Set(), runtimeUsed: new Set(), stale: [], changed: [] };
     for (const [source, target] of Object.entries(locale.pages)) {
         // 签出可能是 CRLF；统一按 LF 生成与比较。
-        const html = (await readFile(path.join(root, 'site', source), 'utf8')).replaceAll('\r\n', '\n');
+        const html = await loadLocaleSource(root, source, code);
         const banner = `<!-- 由 scripts/build_i18n.ts 从 site/${source} 生成，译文在 i18n/${code}.json；不要直接编辑本文件。 -->\n`;
         const translated = finishTranslation(translateHtml(html, locale, report),locale,html,report)
             .replace(/^<!doctype html>\n/i, match => match + banner);

@@ -4,7 +4,7 @@ import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {context} from '../scripts/edit-credits.ts';
-import {buildCredits} from '../scripts/build_credits.ts';
+import {buildCredits,renderCredits} from '../scripts/build_credits.ts';
 import {post,bounds,textSlices} from '../scripts/edit-server.ts';
 import {currentHistory} from '../scripts/edit-history.ts';
 test('素材页面说明写回模板，重建与撤销保留来源资料',async()=>{
@@ -26,4 +26,19 @@ test('素材页面说明写回模板，重建与撤销保留来源资料',async(
   assert.equal((await post(edit.file,'undo',{revision:(await currentHistory(edit.file)).revision},edit.view)).status,200);
   assert.equal(await readFile(edit.file,'utf8'),template);assert.match(await readFile(path.join(site,'credits/index.html'),'utf8'),/来源说明/);
  }finally{await rm(root,{recursive:true,force:true})}
+});
+test('credit headings use source English titles and original names on the English page',()=>{
+ const source='https://example.com/original',template='<!--credits-->';
+ const film={title:'大都会',title_en:'Metropolis',year:1927,source,attribution:'Horst von Harbou'};
+ const person={name:'查理·卓别林',original_name:'Charlie Chaplin',source};
+ const sources={films:[film],people:[person]};
+ const chinese=renderCredits(sources,template);
+ const english=renderCredits(sources,template,'en');
+ assert.match(chinese,/大都会 · 1927/);
+ assert.match(english,/Metropolis · 1927/);
+ assert.match(english,/Charlie Chaplin/);
+ assert.doesNotMatch(english,/\p{Script=Han}[^<]*<\/h3>/u);
+ assert.match(english,/Horst von Harbou/);
+ assert.ok(english.includes(`href="${source}"`));
+ assert.throws(()=>renderCredits({films:[{...film,title_en:undefined}]},template,'en'), /缺少英文名称/);
 });

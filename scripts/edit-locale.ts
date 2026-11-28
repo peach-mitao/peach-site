@@ -1,7 +1,7 @@
 // 外语页面复用编辑核心，维护源是翻译表；页面由既有生成器写入。
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
-import {translateHtml,finishTranslation,buildLocale,sourceCopyOverrides,type Locale,type TranslationBinding} from './build_i18n.ts';
+import {translateHtml,finishTranslation,buildLocale,loadLocaleSource,sourceCopyOverrides,type Locale,type TranslationBinding} from './build_i18n.ts';
 import {bounds,textSlices,injectEditor,editHtml,type EditResult} from './edit-server.ts';
 import {serialize,currentHistory,sameRevision,saveWithHistory,travel,EditConflict} from './edit-history.ts';
 
@@ -24,7 +24,8 @@ export async function forRoute(site:string,pathname:string):Promise<LocaleContex
 
 async function document(context:LocaleContext,locale:Locale){
  const bindings:TranslationBinding[]=[],report={missing:new Set<string>(),used:new Set<string>(),bindings};
- const source=(await readFile(context.source,'utf8')).replaceAll('\r\n','\n'),translated=translateHtml(source,locale,report);
+ const source=await loadLocaleSource(path.dirname(context.site),path.relative(context.site,context.source).split(path.sep).join('/'),context.code);
+ const translated=translateHtml(source,locale,report);
  const {from,to}=bounds(translated),slices=textSlices(translated,from,to);
  const mapped=new Map<number,TranslationBinding>();
  slices.forEach(([a,b],index)=>{const binding=bindings.find(item=>item.from<=a&&item.to>=b);if(binding)mapped.set(index,binding)});

@@ -1,7 +1,8 @@
 export const HELP_SEARCH_PATH = '/.well-known/search';
 
 export interface HelpSearchEnv {
-  HELP_SEARCH_URL?: string;
+  HELP_SEARCH?: { search(options: {query: string}): Promise<{chunks: Chunk[]}> };
+  HELP_SEARCH_LIMIT?: { limit(options: {key: string}): Promise<{success: boolean}> };
 }
 
 const headers = {'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store'};
@@ -43,21 +44,13 @@ export async function handleHelpSearch(request: Request, env: HelpSearchEnv): Pr
   if (typeof raw !== 'string' || !raw.trim() || raw.length > 500)
     return new Response('Enter a search question of 1 to 500 characters.', { status: 400, headers });
   const unavailable = () => new Response('Peach help search is temporarily unavailable.', { status: 503, headers });
-  if (!env.HELP_SEARCH_URL) return unavailable();
+  if (!env.HELP_SEARCH) return unavailable();
   try {
-    const remote = await fetch(env.HELP_SEARCH_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: [{ role: 'user', content: raw.trim() }] }),
-      redirect: 'error',
-      signal: AbortSignal.timeout(7000),
-    });
-    if (remote.status === 429)
+    const key = request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (env.HELP_SEARCH_LIMIT && !(await env.HELP_SEARCH_LIMIT.limit({key})).success)
       return new Response('Peach help search is rate limited.', { status: 429, headers: { ...headers, 'Retry-After': '60' } });
-    if (!remote.ok) return unavailable();
-    const data = await remote.json() as {success: boolean; result?: {chunks?: Chunk[]}};
-    if (!data.success || !Array.isArray(data.result?.chunks)) return unavailable();
-    const sections = data.result.chunks.slice(0, 4).flatMap(chunk => {
+    const {chunks} = await env.HELP_SEARCH.search({query: raw.trim()});
+    const sections = chunks.slice(0, 4).flatMap(chunk => {
       if (typeof chunk?.item?.key !== 'string' || typeof chunk.text !== 'string' ||
           typeof chunk.score !== 'number' || !Number.isFinite(chunk.score)) return [];
       const url = sourcePage(chunk.item.key);

@@ -1,6 +1,6 @@
 // 只发布通过契约核验的参考图；写入不含访客事件。
 import {spawn} from 'node:child_process';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,stat} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -35,7 +35,16 @@ export function registrationBatches(layouts:Layout[],limit=512*1024){
 export async function publishBehavior(directory:string,site:Site,version:string,routes:string[]){
  const manifest=await checkBehaviorArtifacts(directory,site,version,routes);
  let completed=0;
- await forEachReference(manifest.layouts,async row=>{await ensureReference(row.image,()=>cf(['r2','objects','get',row.image,'--bucket-name','peach-behavior-layouts']),()=>cf(['r2','objects','put',row.image,'--bucket-name','peach-behavior-layouts','--file',path.join(directory,row.image),'--content-type','image/webp']));completed++;if(completed%10===0||completed===manifest.layouts.length)console.log(`已回读核对 ${completed}/${manifest.layouts.length} 份 ${site} 参考图`)});
+ await forEachReference(manifest.layouts,async row=>{
+  const object=[row.image,'--bucket-name','peach-behavior-layouts'];
+  await ensureReference(row.image,()=>cf(['r2','objects','get',...object]),async()=>{
+   const file=path.join(directory,row.image);
+   const {size}=await stat(file);
+   await cf(['r2','objects','put',...object,'--file',file,'--content-type','image/webp','--content-length',String(size)]);
+  });
+  completed++;
+  if(completed%10===0||completed===manifest.layouts.length)console.log(`已回读核对 ${completed}/${manifest.layouts.length} 份 ${site} 参考图`);
+ });
  await mkdir(path.join(root,'evidence'),{recursive:true});const file=path.join(root,'evidence/behavior-register.json');
  for(const batch of registrationBatches(manifest.layouts)){await writeFile(file,JSON.stringify(batch));await cf(['d1','query','11f04f71-9abb-4073-8fec-116078742e97','--batch','@'+file])}
  const queries=manifest.layouts.map(row=>({sql:'SELECT image,width,height,boxes FROM behavior_layouts WHERE site=? AND version=? AND page=? AND viewport=? AND state=? AND lang=?',params:[row.site,row.version,row.page,row.viewport,row.state,row.lang]}));

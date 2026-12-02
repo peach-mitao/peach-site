@@ -7,6 +7,10 @@
   color: var(--color-text-primary);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html:has(> body.help-page) { scroll-behavior: smooth; }
+}
+
 .help-page :is(h1, h2, p, ul) {
   margin: 0;
 }

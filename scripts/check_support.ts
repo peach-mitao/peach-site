@@ -64,6 +64,7 @@ try{
    const start = scrollY;
    const end = Math.min(document.documentElement.scrollHeight - innerHeight,
     start + target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop));
+   if (!(link instanceof HTMLAnchorElement)) throw Error('目录项缺少锚点');
    link.click();
    const deadline = performance.now() + 4000;
    do {

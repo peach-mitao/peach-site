@@ -231,7 +231,7 @@ try {
                     assert.equal(await docker.isVisible(), true);
                     assert.equal(await page.locator('[data-source-panel]').isVisible(), false);
                     assert.deepEqual(await primary.locator('span').allTextContents(), ['部署','部署 Docker 版','部署 Docker 版']);
-                    assert.equal(await docker.getByRole('link', { name: '查看部署指南' }).getAttribute('href'), 'https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md');
+                    assert.equal(await docker.getByRole('link', { name: '查看部署指南' }).getAttribute('href'), 'https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#nas-快速开始');
                     assert.equal(await docker.getByRole('link', { name: '打开镜像仓库' }).getAttribute('href'), 'https://hub.docker.com/r/longmeidao/peach');
                     assert.deepEqual(await docker.locator('> p:has(code) code').allTextContents(), ['/data', '/media']);
                     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

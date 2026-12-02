@@ -52,4 +52,39 @@ try{
   }
   await context.close();console.log(`PASS 支持页 ${width} ${language}: 层级、外链、编辑取消与布局`);
  }
+ if (!demo) for (const [width, route, reducedMotion] of [
+  [1440, '/help/', 'no-preference'], [390, '/en/help/', 'reduce'],
+ ] as const) {
+  const context = await browser.newContext({viewport: {width, height: 640}, reducedMotion});
+  const page = await context.newPage();
+  await page.goto(new URL(route, base).href);
+  const samples = await page.locator('.help-toc a[href="#storage"]').evaluate(async link => {
+   const positions: number[] = [];
+   const target = document.getElementById('storage')!;
+   const start = scrollY;
+   const end = Math.min(document.documentElement.scrollHeight - innerHeight,
+    start + target.getBoundingClientRect().top - parseFloat(getComputedStyle(target).scrollMarginTop));
+   if (!(link instanceof HTMLAnchorElement)) throw Error('目录项缺少锚点');
+   link.click();
+   const deadline = performance.now() + 4000;
+   do {
+    await new Promise(requestAnimationFrame);
+    positions.push(scrollY);
+    if (link.getAttribute('aria-current') !== 'location') throw Error('目录高亮离开了目标章节');
+   } while (Math.abs(scrollY - end) > 2 && performance.now() < deadline);
+   return {start, end, positions, last: scrollY};
+  });
+  assert.ok(samples.end > samples.start + 10 && Math.abs(samples.last - samples.end) <= 2);
+  assert.equal(samples.positions.some(y => y > samples.start + 2 && y < samples.end - 2), reducedMotion === 'no-preference');
+  await page.goto(new URL(route + '?edit#storage', base).href);
+  const heading = page.locator('#storage h2');
+  await heading.scrollIntoViewIfNeeded();
+  const title = await heading.innerText();
+  const editor = await beginEdit(page, heading);
+  await editor.fill('Temporary title');
+  await editor.press('Escape');
+  assert.equal(await heading.innerText(), title);
+  await context.close();
+  console.log(`PASS 帮助目录 ${route} ${width} ${reducedMotion}`);
+ }
 }finally{await browser.close()}

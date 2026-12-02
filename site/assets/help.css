@@ -94,10 +94,24 @@
 }
 
 .help-intro p,
-.help-content section > p {
+.help-content section > p,
+.help-content section > ol,
+.help-attachment-list {
   color: var(--color-text-secondary);
   font-size: 1rem;
   line-height: 1.7;
+}
+
+.help-content section > ol,
+.help-attachment-list {
+  display: grid;
+  gap: .625rem;
+  padding-inline-start: 1.5em;
+  list-style: decimal;
+}
+
+.help-attachment-list {
+  list-style: disc;
 }
 
 .help-toc {

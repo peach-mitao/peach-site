@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peach Help</title>
-<meta name="description" content="Install Peach, set up Docker or a NAS, connect cloud drives, access Peach from other devices, back up data, and troubleshoot problems.">
+<meta name="description" content="Find help with installing Peach, importing media, accessing Peach, playback, AI setup, backups, and troubleshooting.">
 <link rel="canonical" href="/en/help/">
 <meta name="agent:endpoint" content="https://peach.video/.well-known/search?q={query}">
 <meta name="agent:method" content="GET">
@@ -26,15 +26,21 @@
 <main class="help-layout" aria-labelledby="help-title">
 <header class="help-intro">
   <h1 id="help-title" class="text-title-1-medium text-text-primary">Peach Help</h1>
-  <p>Find instructions for installation, network access, storage, and troubleshooting.</p>
+  <p>Find help with installation, settings, and troubleshooting.</p>
 </header>
 <nav class="help-toc" aria-labelledby="help-toc-title">
   <p id="help-toc-title" class="text-caption-1-medium">On this page</p>
   <ul>
     <li><a href="#install">Installation</a></li>
+    <li><a href="#library">Importing media</a></li>
+    <li><a href="#scraping">Scraping and cover art</a></li>
+    <li><a href="#settings">Common settings</a></li>
+    <li><a href="#proxy">Network and proxy</a></li>
     <li><a href="#access">LAN access</a></li>
-    <li><a href="#storage">Data and media</a></li>
     <li><a href="#cloud">Cloud drives</a></li>
+    <li><a href="#playback">Playback and transcoding</a></li>
+    <li><a href="#assistant">AI Assistant</a></li>
+    <li><a href="#storage">Data and media</a></li>
     <li><a href="#troubleshooting">Troubleshooting</a></li>
   </ul>
 </nav>
@@ -45,9 +51,51 @@
 <p>Use Docker Compose on a VPS or NAS. The Peach image supports linux/amd64 and linux/arm64. Open Peach in your browser, choose a media folder, and scan it to browse and play items from your library.</p>
 <ul class="help-links">
   <li><a href="https://github.com/peach-mitao/peach/releases">Downloads and checksums</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md">Windows guide</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#macos-独立测试包">macOS guide</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md">Docker deployment guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/INSTALL_WINDOWS.md">Windows guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/INSTALL_MACOS.md">macOS guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md">Docker deployment guide</a></li>
+</ul>
+</section>
+<section id="library">
+<h2>Why is my library empty after I add a media folder?</h2>
+<p>Add a folder that the device running Peach can read, then start a scan under Manage → Data Management → Scan and Collect. With Docker, enter the path inside the container. If the task reports that some items need attention, review the issue list before retrying unfinished items.</p>
+<p>If an imported video is missing from a category, look under All Content first. Then check the current library, active filters, and how Peach identified the file.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#scan-a-directory">Scan a folder</a></li>
+</ul>
+</section>
+<section id="scraping">
+<h2>Why is metadata or cover art still missing after scraping?</h2>
+<ol>
+  <li>Find the imported file under All Content. Check the catalog number or title Peach identified. If that is incorrect, check the filename and any accompanying metadata before retrying.</li>
+  <li>Check the task’s issue list under Manage → Data Management → Scan and Collect. You can fill in metadata and covers separately from preview images such as contact sheets.</li>
+  <li>If there is no match, check the catalog number, title, or available sources. For timeouts, access denials, or rate limits, check the source connection and sign-in before retrying unfinished items. Use Sync New Files for new cloud-drive files.</li>
+</ol>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/SOURCES.md#why-a-cover-is-missing-or-wrong">Troubleshoot missing or incorrect covers</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#scan-a-directory">Scan and collect options</a></li>
+  <li><a href="#proxy">Troubleshoot source connections</a></li>
+</ul>
+</section>
+<section id="settings">
+<h2>Where do I configure media folders, ports, proxies, and sources?</h2>
+<p>Open Peach Configuration from the Manage menu or Settings. Manage media folders under Library and Import. Find the listening port and Peach proxy under Network and Access. Configure metadata sites, source credentials, and search indexers under Sources and Subscriptions.</p>
+<p>To edit desktop configuration, use the computer running Peach with the service managed by the tray app. For Docker, follow the Compose guide to change the host bind address and folder mounts.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#settings-page">Configuration access and permissions</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md#configuration-file-and-paths">Docker configuration and paths</a></li>
+</ul>
+</section>
+<section id="proxy">
+<h2>Why does Peach time out when the source opens in my browser?</h2>
+<ol>
+  <li>Under Peach Configuration → Network and Access → Peach Proxy, check whether Peach uses the system proxy, a direct connection, or a custom proxy. A custom proxy must be reachable from the device running Peach. Inside Docker, 127.0.0.1 refers to the container itself.</li>
+  <li>Under Sources and Subscriptions, check whether the affected source uses a direct connection and whether its sign-in is still valid. After saving changes, try a new task. Running tasks keep their existing connection settings.</li>
+  <li>For timeouts, check the network and proxy. For HTTP 403, check source permissions or sign-in. HTTP 429 means the source is rate-limiting requests. Wait for the cooldown before retrying unfinished items. Cloud-drive mounts use the mount tool or media source network settings.</li>
+</ol>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/SOURCES.md#fetching-connections-and-cloud-drive-reads">Source connections and cloud-drive reads</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/SOURCES.md#source-pauses">Source rate limits and cooldowns</a></li>
 </ul>
 </section>
 <section id="access">
@@ -55,8 +103,40 @@
 <p>Enable LAN access in Peach and set an access password. Connect your phone or computer to the same network and open the LAN address shown in Settings.</p>
 <p>Docker Compose binds to 127.0.0.1 on the host by default. To reach your NAS from the LAN, set PEACH_BIND to the NAS LAN IP in the .env file beside your Compose file. Open that address on port 8900.</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md#从其他设备打开">LAN access on desktop</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#nas-快速开始">NAS quick start</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/INSTALL_WINDOWS.md#open-peach-from-other-devices">LAN access on desktop</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md#nas-quick-start">NAS quick start</a></li>
+</ul>
+</section>
+<section id="cloud">
+<h2>How do I add media from a cloud drive or NAS?</h2>
+<p>Add any local path, SMB share, or cloud drive mounted as a local folder that Peach can read. Run CloudDrive2 separately. In Docker, enter paths as seen inside the container. For CloudDrive2 mount propagation, check the Linux host requirements in the deployment guide.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/CLOUDDRIVE.md">Cloud drives and CloudDrive2</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/SMB.md">SMB media sources</a></li>
+</ul>
+</section>
+<section id="playback">
+<h2>What can I do if a video will not play, shows a black screen, or stutters?</h2>
+<p>First check that the device running Peach can still read the file. Try a different video, then another device or browser to narrow down the problem. If only one video fails, note its format and the error message.</p>
+<p>For server-side transcoding, check the transcoding method and quality limit under Peach Configuration → Library and Import → Video Playback. If hardware transcoding fails, try software transcoding. The quality limit applies to re-encoding. Direct playback and remuxing retain the original quality.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#playback-and-transcoding">Video playback settings</a></li>
+</ul>
+</section>
+<section id="assistant">
+<h2>How can I use the AI Assistant to look up settings and errors?</h2>
+<p>Open the AI Assistant in Peach and enter a setting name or the exact error. For example, ask where to set the media folder on a NAS or what to check when a file cannot be read. Include your Peach version, installation method, and where the error appeared.</p>
+<p>You can search official help with a text question. To analyze an attachment, verify and save an AI service in AI Connections and select a model. Images require a model that accepts images. Original video requires an OpenAI-compatible connection and a model that accept video input, such as a video model on OpenRouter.</p>
+<p>Use the plus button in the composer to add an attachment. You can also drop a file into the composer or paste one from the clipboard. For a video, describe what you want the model to check.</p>
+<ul class="help-attachment-list">
+  <li>Images can be PNG, JPEG, or WebP, up to 4 MB. Peach sends the original file.</li>
+  <li>Logs and error reports can be UTF-8 text files such as LOG, TXT, and JSON, up to 64 KB. For larger files, choose the excerpt you want to share.</li>
+  <li>Peach accepts MP4, MOV, MPEG, and WebM files up to 50 MB. The selected model receives the original file, including its audio track, and analyzes it based on your question. Your provider may apply its own limits.</li>
+</ul>
+<p>The selected AI service receives your question and attachment. If Peach also searches the website, the search service receives your question or a related help topic. Remove passwords, tokens, and private URLs before sending.</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/AI.md#use-the-ai-assistant">Use the AI Assistant</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md#configure-ai-connections-from-the-nas-terminal">Set up AI on a NAS</a></li>
 </ul>
 </section>
 <section id="storage">
@@ -64,24 +144,19 @@
 <p>Windows uses <code>%LOCALAPPDATA%\Peach\peach-data</code>, and macOS uses <code>~/Library/Application Support/Peach/peach-data</code>. These are the defaults. If you moved your data directory, check the location shown under Storage in Configuration.</p>
 <p>Docker stores settings, the SQLite database, credentials, and the image cache in <code>/data</code>. Use a persistent volume for this directory and keep it when you recreate the container. Mount media separately at <code>/media</code>. The media mount is read-only by default. Scanning and playback work with read-only access. Renaming, moving, and deleting require write access.</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#存储空间与迁移数据目录">Move the data directory</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#账本备份与恢复">Back up and restore the database</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#数据与媒体">Docker volumes and media mounts</a></li>
-</ul>
-</section>
-<section id="cloud">
-<h2>How do I add media from a cloud drive or NAS?</h2>
-<p>Add any local path, SMB share, or cloud drive mounted as a local folder that Peach can read. Run CloudDrive2 separately. In Docker, enter paths as seen inside the container. For CloudDrive2 mount propagation, check the Linux host requirements in the deployment guide.</p>
-<ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/CLOUDDRIVE.md">Cloud drives and CloudDrive2</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/SMB.md">SMB media sources</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#disk-usage-and-moving-the-data-directory">Move the data directory</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/OPERATIONS.md#database-backup-and-restore">Back up and restore the database</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md#data-and-media">Docker volumes and media mounts</a></li>
 </ul>
 </section>
 <section id="troubleshooting">
 <h2>How do I troubleshoot installation, access, or playback?</h2>
 <p>Record your Peach version, deployment method, steps, and full error. If access fails, check whether the devices are on the same network and verify the address and bind settings. You can attach redacted screenshots. Remove credentials, cookies, databases, and signed private URLs from public reports.</p>
+<p>If Peach opens, download a report from Configuration → System Diagnostics. If the page will not open, export diagnostics from the tray menu on desktop or check the container startup logs in Docker.</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DIAGNOSTICS.md">Diagnostics and data sharing</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/TROUBLESHOOTING.md">Troubleshooting guide</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/DIAGNOSTICS.md">Diagnostics and data sharing</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/DOCKER.md#health-checks-and-container-logs">Docker health checks and logs</a></li>
   <li><a href="https://github.com/peach-mitao/peach/issues/new/choose">Report an issue</a></li>
 </ul>
 </section>

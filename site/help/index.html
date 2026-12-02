@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peach 使用帮助</title>
-<meta name="description" content="安装 Peach、配置 Docker 和 NAS、连接网盘、从其它设备访问，以及进行备份和故障排查。">
+<meta name="description" content="查找 Peach 的安装、媒体入库、访问、播放、AI 接入、备份与故障排查说明。">
 <link rel="canonical" href="/help/">
 <meta name="agent:endpoint" content="https://peach.video/.well-known/search?q={query}">
 <meta name="agent:method" content="GET">
@@ -24,15 +24,21 @@
 <main class="help-layout" aria-labelledby="help-title">
 <header class="help-intro">
   <h1 id="help-title" class="text-title-1-medium text-text-primary">Peach 使用帮助</h1>
-  <p>按任务查看安装、访问、存储和排障说明。</p>
+  <p>按任务查看安装、设置和故障排查说明。</p>
 </header>
 <nav class="help-toc" aria-labelledby="help-toc-title">
   <p id="help-toc-title" class="text-caption-1-medium">本页内容</p>
   <ul>
     <li><a href="#install">安装</a></li>
+    <li><a href="#library">媒体入库</a></li>
+    <li><a href="#scraping">刮削与封面</a></li>
+    <li><a href="#settings">常用设置</a></li>
+    <li><a href="#proxy">网络与代理</a></li>
     <li><a href="#access">局域网访问</a></li>
-    <li><a href="#storage">数据与媒体</a></li>
     <li><a href="#cloud">网盘</a></li>
+    <li><a href="#playback">播放与转码</a></li>
+    <li><a href="#assistant">AI 助手</a></li>
+    <li><a href="#storage">数据与媒体</a></li>
     <li><a href="#troubleshooting">故障排查</a></li>
   </ul>
 </nav>
@@ -43,9 +49,51 @@
 <p>VPS 或 NAS 使用 Docker Compose。Peach 镜像支持 linux/amd64 和 linux/arm64。首次打开网页后选择媒体目录并扫描，就可以在馆藏里浏览和播放。</p>
 <ul class="help-links">
   <li><a href="https://github.com/peach-mitao/peach/releases">下载与校验清单</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md">Windows 指南</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#macos-独立测试包">macOS 指南</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md">Docker 部署指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/INSTALL_WINDOWS.md">Windows 指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/INSTALL_MACOS.md">macOS 指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md">Docker 部署指南</a></li>
+</ul>
+</section>
+<section id="library">
+<h2>添加媒体目录后，为什么馆藏还是空的？</h2>
+<p>添加运行 Peach 的设备可以读取的目录，再到「管理 → 数据管理 → 扫描与采集」启动扫描。Docker 要填写容器内能看到的路径。如果任务提示部分项目需处理，先看问题清单，再重试未完成项。</p>
+<p>视频已入库但没有出现在分类页面时，先在「全部内容」里查找，再检查当前媒体库、筛选条件和文件的识别结果。</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#扫描一个目录">扫描目录</a></li>
+</ul>
+</section>
+<section id="scraping">
+<h2>刮削结束后，为什么还是没有资料或封面？</h2>
+<ol>
+  <li>先到「全部内容」确认文件已入库。核对详情里识别的番号或标题。识别错了时，先核对文件名和配套资料，再补资料。</li>
+  <li>打开「管理 → 数据管理 → 扫描与采集」，查看任务的问题清单。资料或封面缺失时可只补资料，九宫格等预览图可单独生成。</li>
+  <li>「没有匹配」时核对番号、标题或可用来源。「请求超时」「拒绝访问」或「限流」时，先查来源的连接和登录状态，再重试未完成项。新增网盘文件可用「同步新增文件」。</li>
+</ol>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/SOURCES.md#为什么没有封面或封面不对">封面排查</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#扫描一个目录">扫描与采集选项</a></li>
+  <li><a href="#proxy">排查来源连接</a></li>
+</ul>
+</section>
+<section id="settings">
+<h2>媒体目录、端口、代理和来源在哪里设置？</h2>
+<p>从应用的管理菜单或设置弹窗打开「Peach 配置」。在「媒体库与入库」管理媒体目录，在「网络与访问」查找监听端口和 Peach 代理，在「来源与订阅」配置资料站、来源凭据与搜索索引器。</p>
+<p>桌面版的配置写入需要在运行 Peach 的电脑上操作，并由托盘管理服务。Docker 的宿主机监听地址和目录挂载按 Compose 部署指南修改。</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#配置页">配置入口与权限</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#配置文件与路径">Docker 配置与路径</a></li>
+</ul>
+</section>
+<section id="proxy">
+<h2>浏览器能访问，为什么 Peach 采集仍然超时？</h2>
+<ol>
+  <li>在「Peach 配置 → 网络与访问 → Peach 代理」核对跟随系统、直接连接或自定义代理。自定义代理地址须能从运行 Peach 的设备访问。Docker 容器里的 127.0.0.1 指容器自身。</li>
+  <li>在「来源与订阅」查看出问题的来源是否单独设为直接连接，以及登录是否仍有效。保存修改后用新任务检查，运行中的任务会沿用原连接设置。</li>
+  <li>超时先检查网络和代理是否可达。403 先查来源权限或登录状态。429 表示来源限流，等冷却后再重试未完成项。网盘挂载本身的联网由挂载工具或媒体来源设置管理。</li>
+</ol>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/SOURCES.md#采集连接与网盘读取">采集连接与网盘读取</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/SOURCES.md#来源暂停">来源限流与冷却</a></li>
 </ul>
 </section>
 <section id="access">
@@ -53,8 +101,40 @@
 <p>在 Peach 开启局域网访问并设置访问密码。手机或电脑连接同一网络后，打开设置页显示的局域网地址。</p>
 <p>Docker Compose 默认只绑定宿主机的 127.0.0.1。要从局域网访问 NAS，在 Compose 同目录的 .env 文件中将 PEACH_BIND 设为 NAS 的局域网 IP，再打开该 IP 的 8900 端口。</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/TESTING_DESKTOP.md#从其他设备打开">桌面版局域网访问</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#nas-快速开始">NAS 快速开始</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/INSTALL_WINDOWS.md#从其他设备打开">桌面版局域网访问</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#nas-快速开始">NAS 快速开始</a></li>
+</ul>
+</section>
+<section id="cloud">
+<h2>怎么添加网盘或 NAS 的媒体？</h2>
+<p>可以添加 Peach 能读取的本地路径、SMB 共享或已挂载为本地目录的网盘。CloudDrive2 需要单独运行。Docker 中填写容器内路径，使用 CloudDrive2 挂载传播时按部署指南检查 Linux 宿主机配置。</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/CLOUDDRIVE.md">网盘与 CloudDrive2</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/SMB.md">SMB 媒体来源</a></li>
+</ul>
+</section>
+<section id="playback">
+<h2>视频打不开、黑屏或卡顿怎么办？</h2>
+<p>先确认运行 Peach 的设备仍能读取原文件。换一部视频确认影响范围，再试另一台设备或浏览器。只有某一部视频失败时，记下视频格式和报错。</p>
+<p>需要服务端转码时，可在「Peach 配置 → 媒体库与入库 → 视频播放」检查「转码方式」和「画质上限」。遇到硬件转码失败，可切到软件再试。画质上限作用于重新编码，浏览器直接播放和只换封装时保持原画。</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#播放与转码">视频播放设置</a></li>
+</ul>
+</section>
+<section id="assistant">
+<h2>怎么用 AI 助手查设置和报错？</h2>
+<p>打开 Peach 的「AI 助手」，输入设置项的名称或报错原文。例如「在 NAS 上从哪设置媒体目录？」或「播放时提示文件不可读，先检查什么？」。附上 Peach 版本、部署方式和操作位置，有助于找到对应说明。</p>
+<p>文字可直接查官方说明。要让模型分析附件，先在「AI 接入」验证并保存服务，再选模型。图片需要支持图片输入的模型。原视频需要支持视频输入的 OpenAI 兼容连接和模型，例如通过 OpenRouter 接入的视频模型。</p>
+<p>点输入框左侧的加号，选择「添加附件」。也可以把文件拖到输入区，或粘贴剪贴板里的文件。发视频时，请说明你想分析的内容。</p>
+<ul class="help-attachment-list">
+  <li>图片支持 PNG、JPEG 和 WebP，最大 4 MB。发送时保留原文件。</li>
+  <li>日志和报错文件支持 UTF-8 文本，如 LOG、TXT、JSON，最大 64 KB。超过上限时，可自行选取要分享的内容。</li>
+  <li>视频支持 MP4、MOV、MPEG 和 WebM，Peach 单个附件上限为 50 MB。原文件包含视频和音轨，由所选模型按问题分析。服务商可能有单独的限制。</li>
+</ul>
+<p>附件内容和问题会交给所选 AI 服务。补查官网时，搜索服务会收到问题或相关帮助主题。发送前请移除密码、令牌和私有网址。</p>
+<ul class="help-links">
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/AI.md#使用-ai-助手">使用 AI 助手</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#在-nas-终端配置-ai-接入">NAS 上配置 AI 接入</a></li>
 </ul>
 </section>
 <section id="storage">
@@ -62,24 +142,19 @@
 <p>Windows 默认使用 <code>%LOCALAPPDATA%\Peach\peach-data</code>，macOS 默认使用 <code>~/Library/Application Support/Peach/peach-data</code>。迁移过数据目录时，以配置页「存储空间」里显示的位置为准。</p>
 <p>Docker 把配置、SQLite 数据库、凭据和图片缓存保存在 <code>/data</code>。请使用持久卷并在重建容器时保留。媒体单独挂载到 <code>/media</code>，默认只读。扫描和播放可以使用只读媒体，改名、移动与删除需要写权限。</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#存储空间与迁移数据目录">迁移数据目录</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/OPERATIONS.md#账本备份与恢复">账本备份与恢复</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DOCKER.md#数据与媒体">Docker 卷和媒体挂载</a></li>
-</ul>
-</section>
-<section id="cloud">
-<h2>怎么添加网盘或 NAS 的媒体？</h2>
-<p>可以添加 Peach 能读取的本地路径、SMB 共享或已挂载为本地目录的网盘。CloudDrive2 需要单独运行。Docker 中填写容器内路径，使用 CloudDrive2 挂载传播时按部署指南检查 Linux 宿主机配置。</p>
-<ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/CLOUDDRIVE.md">网盘与 CloudDrive2</a></li>
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/SMB.md">SMB 媒体来源</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#存储空间与迁移数据目录">迁移数据目录</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/OPERATIONS.md#账本备份与恢复">账本备份与恢复</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#数据与媒体">Docker 卷和媒体挂载</a></li>
 </ul>
 </section>
 <section id="troubleshooting">
 <h2>安装、访问或播放失败怎么排查？</h2>
 <p>先记下 Peach 版本、部署方式、操作步骤和完整报错。访问失败时，核对设备是否在同一网络、访问地址和监听设置。反馈可附脱敏截图，公开反馈请去掉凭据、Cookie、数据库和带签名的私有链接。</p>
+<p>Peach 能打开时，可在「配置 → 系统诊断」下载诊断报告。网页无法打开时，桌面版可从托盘菜单导出，Docker 可先查看容器启动日志。</p>
 <ul class="help-links">
-  <li><a href="https://github.com/peach-mitao/peach/blob/master/docs/DIAGNOSTICS.md">诊断与数据分享</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/TROUBLESHOOTING.md">故障排查指南</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/DIAGNOSTICS.md">诊断与数据分享</a></li>
+  <li><a href="https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/DOCKER.md#健康检查与容器日志">Docker 健康检查与日志</a></li>
   <li><a href="https://github.com/peach-mitao/peach/issues/new/choose">提交问题</a></li>
 </ul>
 </section>

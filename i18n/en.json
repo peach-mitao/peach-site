@@ -11,6 +11,9 @@
       "en": "zh-CN"
     },
     "href": {
+      "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/guide/CLOUDDRIVE.md#配置步骤": "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/guide/CLOUDDRIVE.md#setup-steps",
+      "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/INSTALL_SOURCE.md#启动": "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/INSTALL_SOURCE.md#start",
+      "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/deploy/INSTALL_MACOS.md#安装与首次打开": "https://github.com/peach-mitao/peach/blob/175b9db9658f95dc26fce291fd646780c54cc9a2/docs/en/deploy/INSTALL_MACOS.md#install-and-open-for-the-first-time",
       "/": "/en/",
       "/en/": "/",
       "/help/": "/en/help/",
